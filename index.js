@@ -99,7 +99,7 @@ module.exports = {
 
 async function runScan(api) {
     // const folder = await api.Settings.get('musicFolder');
-    const folder = 'C:\\Users\\admin\\Music\\songs';
+    const folder = 'C:/Users/admin/Music/songs';
     const recursive = await api.Settings.get('recursive');
 
     if (!folder) {
@@ -185,8 +185,9 @@ async function walk(dir, recursive, acc) {
     let entries;
     try {
         entries = await tauriInvoke('plugin:fs|read_dir', { path: dir });
-    } catch (_) {
-        return; // unreadable or non-existent → skip silently
+    } catch (err) {
+        // raise error to caller
+        throw new Error('[LocalMusic] Failed to read directory: ' + dir + ' -> ' + (err && err.message ? err.message : String(err)));
     }
 
     if (!Array.isArray(entries)) return;
@@ -259,3 +260,8 @@ function baseName(filePath) {
     const fileName = parts[parts.length - 1] || filePath;
     return fileName.replace(/\.[^.]+$/, '');
 }
+// ...existing code...
+module.exports._scanMusicFolder = scanMusicFolder;
+module.exports._walk = walk;
+module.exports._tauriInvoke = tauriInvoke;
+// ...existing code...
