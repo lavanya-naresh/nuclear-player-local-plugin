@@ -20,9 +20,6 @@
     "nuclear": {
         "displayName": "Local Music",
         "category": "Sources",
-        "permissions": [
-            "queue",
-            "settings"
-        ]
+        "permissions": []
     }
 }

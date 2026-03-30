@@ -41,11 +41,7 @@ module.exports = {
                 category: CATEGORY,
                 description: 'Absolute path to your local music folder (e.g. C:\\Users\\You\\Music)',
                 kind: 'string',
-                default: 'C:\\Users\\' + (
-                    (typeof process !== 'undefined' && process.env && process.env.USERNAME)
-                        ? process.env.USERNAME
-                        : 'User'
-                ) + '\\Music',
+                default: 'C:\\Users\\admin\\Music\\songs',
             },
             {
                 id: 'autoScan',
@@ -102,7 +98,8 @@ module.exports = {
 // ─── Core scan + queue logic ──────────────────────────────────────────────────
 
 async function runScan(api) {
-    const folder = await api.Settings.get('musicFolder');
+    // const folder = await api.Settings.get('musicFolder');
+    const folder = 'C:\\Users\\admin\\Music\\songs';
     const recursive = await api.Settings.get('recursive');
 
     if (!folder) {
