@@ -2,18 +2,27 @@
     "name": "nuclear-local-music",
     "version": "1.0.0",
     "description": "Play local music files from your Windows machine in Nuclear",
+    "homepage": "https://github.com/lavanya-naresh/nuclear-player-local-plugin#readme",
+    "bugs": {
+        "url": "https://github.com/lavanya-naresh/nuclear-player-local-plugin/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lavanya-naresh/nuclear-player-local-plugin.git"
+    },
+    "license": "ISC",
     "author": "You",
-    "main": "index.ts",
+    "type": "commonjs",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
     "nuclear": {
         "displayName": "Local Music",
         "category": "Sources",
-        "icon": "folder-open",
         "permissions": [
-            "shell",
             "queue",
-            "settings",
-            "playback",
-            "events"
+            "settings"
         ]
     }
 }
