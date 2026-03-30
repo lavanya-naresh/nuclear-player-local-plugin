@@ -1,0 +1,19 @@
+{
+    "name": "nuclear-local-music",
+    "version": "1.0.0",
+    "description": "Play local music files from your Windows machine in Nuclear",
+    "author": "You",
+    "main": "index.ts",
+    "nuclear": {
+        "displayName": "Local Music",
+        "category": "Sources",
+        "icon": "folder-open",
+        "permissions": [
+            "shell",
+            "queue",
+            "settings",
+            "playback",
+            "events"
+        ]
+    }
+}
